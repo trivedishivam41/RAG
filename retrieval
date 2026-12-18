@@ -1,0 +1,31 @@
+from langchain_openai import ChatOpenAI,OpenAIEmbeddings
+from pymongo import MongoClient
+from langchain_mongodb import MongoDBAtlasVectorSearch
+
+client = MongoClient("mongodb+srv://trivedishivam2099_db_user:Shivam76@cluster0.43c9pzp.mongodb.net/?appName=cluster0")
+
+
+db=client["LDRPRag"]
+collection = db["textDoc"]
+embeddings = OpenAIEmbeddings(api_key=api_key)
+vector_store = MongoDBAtlasVectorSearch(
+        collection=collection,
+        embedding=embeddings,
+        index_name="ldrp_index"
+)
+
+query = "Jack is in Which Jungle?"
+
+ans = vector_store.similarity_search(query=query, k=3)
+print(ans)
+context = " ".join(doc.page_content for doc in ans)
+
+prompt = f"""Answer based on following context only.
+if answer is not found in the context say you don't know.
+context:{context}
+Question:{query}
+"""
+
+llm = ChatOpenAI(model="gpt-4o", api_key = api_key)
+response = llm.invoke(prompt)
+print("Answer",response.content)
