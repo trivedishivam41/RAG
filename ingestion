@@ -1,0 +1,28 @@
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings
+from pymongo import MongoClient
+
+loader = TextLoader("example.txt")
+Documents = loader.load()
+
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=500,
+    chunk_overlap=100
+)
+
+docs = text_splitter.split_documents(Documents)
+embeddings = OpenAIEmbeddings(api_key=api_key)
+client = MongoClient("mongodb+srv://trivedishivam2099_db_user:Shivam76@cluster0.43c9pzp.mongodb.net/?appName=cluster0")
+
+db=client["LDRPRag"]#database create
+collection = db["textDoc"]#database collection file name
+
+for doc in docs:
+    embedding = embeddings.embed_query(doc.page_content)
+    Document_data = {
+        "text" : doc.page_content,
+        "embedding": embedding
+    }
+    collection.insert_one(Document_data)
+print("Document ingersted and  stored in Mongodb")
