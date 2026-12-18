@@ -2,7 +2,7 @@ from langchain_openai import ChatOpenAI,OpenAIEmbeddings
 from pymongo import MongoClient
 from langchain_mongodb import MongoDBAtlasVectorSearch
 
-client = MongoClient("mongodb+srv://trivedishivam2099_db_user:Shivam76@cluster0.43c9pzp.mongodb.net/?appName=cluster0")
+client = MongoClient("")
 
 
 db=client["LDRPRag"]
