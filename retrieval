@@ -5,8 +5,8 @@ from langchain_mongodb import MongoDBAtlasVectorSearch
 client = MongoClient("")
 
 
-db=client["LDRPRag"]
-collection = db["textDoc"]
+db=client[""]
+collection = db[""]
 embeddings = OpenAIEmbeddings(api_key=api_key)
 vector_store = MongoDBAtlasVectorSearch(
         collection=collection,
