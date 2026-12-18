@@ -15,8 +15,8 @@ docs = text_splitter.split_documents(Documents)
 embeddings = OpenAIEmbeddings(api_key=api_key)
 client = MongoClient("")
 
-db=client["LDRPRag"]#database create
-collection = db["textDoc"]#database collection file name
+db=client[""]#database create
+collection = db[""]#database collection file name
 
 for doc in docs:
     embedding = embeddings.embed_query(doc.page_content)
